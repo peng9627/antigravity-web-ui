@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -49,18 +49,21 @@
     <div class="sidebar-content">
        <div class="status-panel">
          <div class="status-dot online"></div>
-         <span data-i18n="status_connected">已连接至桌面终端</span>
+         <!-- 默认使用英文，JS 运行后会自动根据浏览器偏好或缓存进行中英重写 -->
+         <span data-i18n="status_connected">Connected to Desktop</span>
        </div>
+       <!-- 默认使用英文，JS 运行后会自动根据浏览器偏好或缓存进行中英重写 -->
        <p style="color: var(--text-secondary); font-size: 0.85rem; padding: 12px; line-height: 1.5;" data-i18n="sidebar_desc">
-         您的手机现已成为桌面版 Antigravity 的超级遥控器。<br><br>
-         所有消息将直接发送至电脑端执行，电脑端的计算结果和代码将实时镜像投屏到此界面。
+         Your phone is now a super remote control for Antigravity desktop.<br><br>
+         All messages are sent directly to the PC. Terminal output and code mirror here in real time.
        </p>
     </div>
 
     <div class="sidebar-footer">
       <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="zh">简中</button>
-        <button class="lang-btn" data-lang="en">EN</button>
+        <!-- 初始选中设为 EN，JS 会自适应调整高亮状态 -->
+        <button class="lang-btn" data-lang="zh">简中</button>
+        <button class="lang-btn active" data-lang="en">EN</button>
       </div>
     </div>
   </div>
@@ -71,20 +74,23 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
       </button>
       <div class="chat-title" id="chat-title">
-        <span style="color: var(--accent-primary)">●</span> <span data-i18n="chat_title">桌面同步模式 (Live)</span>
+        <!-- 默认使用英文，JS 运行后会自动根据浏览器偏好或缓存进行中英重写 -->
+        <span style="color: var(--accent-primary)">●</span> <span data-i18n="chat_title">Desktop Sync Mode (Live)</span>
       </div>
     </div>
 
     <div class="chat-messages" id="desktop-view" style="padding:0; margin:0; position:relative;">
       <div style="padding: 20px; text-align: center; color: var(--text-secondary); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
          <div class="spinner"></div>
-         <p data-i18n="sync_waiting">正在同步桌面版视窗...</p>
+         <!-- 默认使用英文，JS 运行后会自动根据浏览器偏好或缓存进行中英重写 -->
+         <p data-i18n="sync_waiting">Syncing desktop window...</p>
       </div>
     </div>
 
     <div class="chat-input-wrapper">
       <form class="chat-form" id="chat-form">
-        <textarea id="chat-input" placeholder="输入指令，控制您的电脑..." data-i18n-placeholder="input_placeholder" rows="1" autofocus></textarea>
+        <!-- 默认使用英文 placeholder，JS 运行后会自动根据浏览器偏好或缓存进行中英重写 -->
+        <textarea id="chat-input" placeholder="Enter commands to control your computer..." data-i18n-placeholder="input_placeholder" rows="1" autofocus></textarea>
         <button type="submit" id="send-btn" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
