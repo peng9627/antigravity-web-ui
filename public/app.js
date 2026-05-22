@@ -20,8 +20,11 @@ const i18nDict = {
   }
 };
 
-let currentLang = localStorage.getItem('antigravity_lang') || 
-  (navigator.language && navigator.language.startsWith('en') ? 'en' : 'zh');
+let currentLang = localStorage.getItem('antigravity_lang');
+if (!currentLang) {
+  const browserLang = navigator.language || navigator.userLanguage;
+  currentLang = (browserLang && browserLang.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+}
 
 function applyLanguage(lang) {
   currentLang = lang;
