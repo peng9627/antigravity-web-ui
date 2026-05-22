@@ -11,6 +11,10 @@ This is an ultra-minimalist, lightweight, and highly aesthetic mobile/desktop We
 > [!NOTE]
 > This project has been heavily optimized for transmission overhead and package size to ensure smooth performance under public network and weak connection environments.
 
+### 📸 Interface Preview
+
+![Antigravity Web UI Remote Console](screenshot.png)
+
 ### ✨ Key Features
 
 1. **🎨 Premium & Aesthetic Design**: Styled after Claude.ai's minimalist chat experience, featuring an elegant dark mode and glassmorphism design tailored for mobile screens.
@@ -125,6 +129,10 @@ This project is licensed under the [MIT License](LICENSE).
 
 > [!NOTE]
 > 本项目已针对**公网弱网环境**进行了极限的体积与传输开销优化。
+
+### 📸 界面预览
+
+![Antigravity Web UI Remote Console 界面预览](screenshot.png)
 
 ### ✨ 核心特性
 
