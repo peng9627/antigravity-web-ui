@@ -250,24 +250,19 @@ els.chatForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Remote Click Handler for ANY Element
-els.desktopView.addEventListener('click', async (e) => {
-  // Stop default navigation for safety
-  e.preventDefault();
-  
-  // Find the closest element with a data-remote-id that the user actually clicked
-  let target = e.target;
-  let remoteId = target.getAttribute('data-remote-id');
-  
-  // If they clicked an SVG or inner span, crawl up until we find an ID
-  while (!remoteId && target && target !== els.desktopView) {
-      target = target.parentElement;
-      if (target) remoteId = target.getAttribute('data-remote-id');
-  }
-  
-  if (!remoteId || remoteId === 'root') return;
+// ==================== 远程点击极速响应处理器 ====================
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+let lastClickTime = 0;
 
-  // Visual feedback
+// 统一的点击触发器（带 200ms 防抖）
+async function triggerRemoteClick(target, remoteId) {
+  const now = Date.now();
+  if (now - lastClickTime < 200) return;
+  lastClickTime = now;
+
+  // 视觉反馈动效
   const originalOpacity = target.style.opacity;
   target.style.opacity = '0.5';
   setTimeout(() => target.style.opacity = originalOpacity, 300);
@@ -281,6 +276,54 @@ els.desktopView.addEventListener('click', async (e) => {
   } catch (err) {
     console.error('Click error:', err);
   }
+}
+
+// 1. 移动端触摸手势支持：消除 300ms 点击延迟，容忍手指微小滑动（抖动）
+els.desktopView.addEventListener('touchstart', (e) => {
+  const touch = e.touches[0];
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+  touchStartTime = Date.now();
+}, { passive: true });
+
+els.desktopView.addEventListener('touchend', async (e) => {
+  const touch = e.changedTouches[0];
+  const deltaX = Math.abs(touch.clientX - touchStartX);
+  const deltaY = Math.abs(touch.clientY - touchStartY);
+  const deltaTime = Date.now() - touchStartTime;
+
+  // 只要滑动位移小于 10px（属于正常手抖范围），且按下时间小于 300ms
+  if (deltaX < 10 && deltaY < 10 && deltaTime < 300) {
+    let target = e.target;
+    let remoteId = target.getAttribute('data-remote-id');
+    
+    while (!remoteId && target && target !== els.desktopView) {
+        target = target.parentElement;
+        if (target) remoteId = target.getAttribute('data-remote-id');
+    }
+    
+    if (remoteId && remoteId !== 'root') {
+      // 阻止浏览器后续的默认模拟 click 行为，避免双重触发
+      e.preventDefault();
+      triggerRemoteClick(target, remoteId);
+    }
+  }
+});
+
+// 2. PC 鼠标点击支持（或者不支持 touch 的浏览器回退方案）
+els.desktopView.addEventListener('click', async (e) => {
+  let target = e.target;
+  let remoteId = target.getAttribute('data-remote-id');
+  
+  while (!remoteId && target && target !== els.desktopView) {
+      target = target.parentElement;
+      if (target) remoteId = target.getAttribute('data-remote-id');
+  }
+  
+  if (!remoteId || remoteId === 'root') return;
+
+  e.preventDefault();
+  triggerRemoteClick(target, remoteId);
 });
 
 // Sidebar handlers for mobile

@@ -327,6 +327,22 @@ app.post('/api/click', async (req, res) => {
     const { remoteId } = req.body;
     if (!cdpClient) return res.status(500).json({ error: 'Not connected' });
 
+    // Step 0: 强制激活并前置桌面版窗口，避免因窗口失焦导致第一次点击仅用于“激活窗口”而失效
+    try {
+        if (cdpClient.Page && typeof cdpClient.Page.bringToFront === 'function') {
+            await cdpClient.Page.bringToFront();
+        } else {
+            await cdpClient.Runtime.evaluate({ expression: 'window.focus()' });
+        }
+    } catch (e) {
+        // 优雅捕获降级：部分精简 CDP 环境不支持 bringToFront 时使用 window.focus
+        try {
+            await cdpClient.Runtime.evaluate({ expression: 'window.focus()' });
+        } catch (err) {
+            console.warn('⚠️ Failed to auto-focus desktop window:', err.message);
+        }
+    }
+
     // Step 1: Get the center coordinates of the element
     const EXPRESSION = `(() => {
         const el = document.querySelector('[data-remote-id="${remoteId}"]');
