@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Antigravity Remote</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style id="mobile-overrides">
+    /* Force all React Portals (dropdowns, menus) appended to body to center on mobile */
+    #desktop-view > div:not(#root):not(#a11y-live-announcer):not(.sr-only):not(script):not([aria-hidden="true"]) {
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        position: fixed !important;
+        z-index: 99999 !important;
+        width: 90vw !important;
+        max-width: 400px !important;
+        max-height: 80vh !important;
+        overflow-y: auto !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5) !important;
+    }
+    
+    /* Ensure the backdrop overlay covers everything but stays behind the modal */
+    #desktop-view > div:not(#root):not(#a11y-live-announcer)[aria-hidden="true"] {
+        z-index: 99998 !important;
+    }
+    /* Remove absolute positioning offset from the model switcher */
+    .chat-messages {
+        position: static !important;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+<div class="app-container">
+  
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🪐</span> <span data-i18n="sidebar_title">Antigravity Remote</span>
+      </div>
+      <button class="icon-btn mobile-only" id="close-sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    
+    <div class="sidebar-content">
+       <div class="status-panel">
+         <div class="status-dot online"></div>
+         <span data-i18n="status_connected">已连接至桌面终端</span>
+       </div>
+       <p style="color: var(--text-secondary); font-size: 0.85rem; padding: 12px; line-height: 1.5;" data-i18n="sidebar_desc">
+         您的手机现已成为桌面版 Antigravity 的超级遥控器。<br><br>
+         所有消息将直接发送至电脑端执行，电脑端的计算结果和代码将实时镜像投屏到此界面。
+       </p>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="zh">简中</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-area">
+    <div class="chat-header">
+      <button class="icon-btn mobile-only" id="menu-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <div class="chat-title" id="chat-title">
+        <span style="color: var(--accent-primary)">●</span> <span data-i18n="chat_title">桌面同步模式 (Live)</span>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="desktop-view" style="padding:0; margin:0; position:relative;">
+      <div style="padding: 20px; text-align: center; color: var(--text-secondary); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+         <div class="spinner"></div>
+         <p data-i18n="sync_waiting">正在同步桌面版视窗...</p>
+      </div>
+    </div>
+
+    <div class="chat-input-wrapper">
+      <form class="chat-form" id="chat-form">
+        <textarea id="chat-input" placeholder="输入指令，控制您的电脑..." data-i18n-placeholder="input_placeholder" rows="1" autofocus></textarea>
+        <button type="submit" id="send-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/morphdom@2.6.1/dist/morphdom-umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
